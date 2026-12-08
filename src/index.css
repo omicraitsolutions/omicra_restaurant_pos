@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ===== INVISIBLE SCROLLBAR ===== */
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+/* ===== BILL SECTION BASE ===== */
+/* only flex layout on md+ screens (prevents showing on mobile) */
+@media (min-width: 768px) {
+  .bill-section-fixed {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.bill-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ===== STICKY BUTTONS ONLY ON iPad / md landscape ===== */
+@media screen and (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+  .bill-buttons {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+    z-index: 10;
+  }
+
+  .bill-section-fixed {
+    max-height: calc(100vh - 60px);
+  }
+
+  @supports (height: 100dvh) {
+    .bill-section-fixed {
+      max-height: calc(100dvh - 60px);
+    }
+  }
+
+  .bill-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+  }
+}
